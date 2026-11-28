@@ -107,7 +107,7 @@ export default function ContactForm() {
           id="contact-message"
           name="message"
           onChange={updateField}
-          placeholder="Tell me a little about your project..."
+          placeholder="How can I help you? Share your thoughts on my project or suggest any improvements."
           rows={4}
           value={values.message}
         />
