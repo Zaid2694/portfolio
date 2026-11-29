@@ -7,17 +7,22 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [draftPrepared, setDraftPrepared] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasSubmissionError, setHasSubmissionError] = useState(false);
 
   function updateField(event) {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: "" }));
-    setDraftPrepared(false);
+    setStatusMessage("");
+    setHasSubmissionError(false);
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setStatusMessage("");
+    setHasSubmissionError(false);
     const nextErrors = {};
 
     if (!values.name.trim()) {
@@ -35,16 +40,53 @@ export default function ContactForm() {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
-      setDraftPrepared(false);
       return;
     }
 
-    const subject = `Portfolio contact form message from ${values.name.trim()}`;
-    const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
-    const query = new URLSearchParams({ subject, body });
+    const formEndpoint =
+      process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
+      "https://formspree.io/f/xjywderp";
 
-    window.location.href = `mailto:zaidsaleem375@gmail.com?${query.toString()}`;
-    setDraftPrepared(true);
+    setIsSubmitting(true);
+    setStatusMessage("");
+    setHasSubmissionError(false);
+
+    try {
+      const response = await fetch(formEndpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          replyto: values.email.trim(),
+          message: values.message.trim(),
+          _subject: `Portfolio message from ${values.name.trim()}`,
+          _replyto: values.email.trim(),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.errors?.length) {
+        setHasSubmissionError(true);
+        setStatusMessage(
+          "Your message could not be sent. Please try again or email me directly."
+        );
+        return;
+      }
+
+      setStatusMessage("Thanks! Your message has been sent successfully.");
+      setValues({ name: "", email: "", message: "" });
+    } catch {
+      setHasSubmissionError(true);
+      setStatusMessage(
+        "Your message could not be sent. Check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -107,7 +149,7 @@ export default function ContactForm() {
           id="contact-message"
           name="message"
           onChange={updateField}
-          placeholder="How can I help you? Share your thoughts on my project or suggest any improvements."
+          placeholder="How can I help you today? Or, could you share your thoughts on my project and suggest any improvements?"
           rows={4}
           value={values.message}
         />
@@ -120,9 +162,10 @@ export default function ContactForm() {
 
       <button
         className="button-primary form-submit"
+        disabled={isSubmitting}
         type="submit"
       >
-        Prepare email
+        {isSubmitting ? "Sending..." : "Send message"}
         <svg
           aria-hidden="true"
           className="h-4 w-4"
@@ -139,9 +182,12 @@ export default function ContactForm() {
         </svg>
       </button>
 
-      <p aria-live="polite" className="form-status">
-        {draftPrepared &&
-          "Your email app should open with a draft. Press Send there to send your message."}
+      <p
+        aria-live="polite"
+        className={`form-status${hasSubmissionError ? " form-status-error" : ""}`}
+        role="status"
+      >
+        {statusMessage}
       </p>
     </form>
   );

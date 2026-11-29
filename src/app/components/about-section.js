@@ -26,14 +26,14 @@ export default function AboutSection() {
             width={112}
           />
           <p className="text-base leading-8 text-slate-400">
-            I&apos;m a Full-Stack AI Developer building intelligent, end-to-end
-            applications and delivering polished digital experiences across a
-            range of projects.
+            I&apos;m an AI Prompt Engineer and Full-Stack AI Developer focused
+            on building useful LLM applications, RAG systems, AI agents, and
+            document-processing solutions.
           </p>
           <p className="mt-5 text-base leading-8 text-slate-400">
-            From the first sketch to the final details, I care about
-            accessibility, performance, and the small touches that make a
-            digital product feel considered.
+            My work includes prompt design, document retrieval, embeddings,
+            semantic search, meeting assistants, and team-based AI document
+            automation with Snowflake and large language models.
           </p>
           <a className="text-link mt-7" href="#contact">
             Get to know me <ArrowIcon />

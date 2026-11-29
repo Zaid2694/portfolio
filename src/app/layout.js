@@ -12,9 +12,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Zaid | Frontend Developer",
+  metadataBase: new URL("https://zaid2694.github.io"),
+  title: "Zaid Saleem | AI Prompt Engineer & Full-Stack AI Developer",
   description:
-    "Zaid is a frontend developer creating thoughtful, responsive web experiences with React, Next.js, and Tailwind CSS.",
+    "Portfolio of Zaid Saleem, an AI Prompt Engineer and Full-Stack AI Developer building RAG chatbots, AI agents, LLM applications, and document automation solutions.",
+  openGraph: {
+    title: "Zaid Saleem | AI Prompt Engineer & Full-Stack AI Developer",
+    description:
+      "Explore Zaid's AI agents, RAG applications, document automation, and full-stack development projects.",
+    url: "/",
+    siteName: "Zaid Saleem Portfolio",
+    images: ["/zaid-saleem.png"],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zaid Saleem | AI Prompt Engineer & Full-Stack AI Developer",
+    description:
+      "AI agents, RAG systems, LLM applications, and document automation projects.",
+    images: ["/zaid-saleem.png"],
+  },
 };
 
 export default function RootLayout({ children }) {

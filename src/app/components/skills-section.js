@@ -1,18 +1,59 @@
-const skills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React",
-  "Next.js",
-  "Tailwind CSS",
-  "Git",
-  "GitHub",
-  "Python",
-  "C++",
-  "C#",
-  "MySQL",
-  "MongoDB",
-  "AI Developer",
+const skillGroups = [
+  {
+    category: "AI & Prompt Engineering",
+    skills: [
+      "Prompt Engineering",
+      "RAG",
+      "AI Agents",
+      "LLM Integration",
+      "Document Classification & Field Extraction",
+      "NLP",
+      "Speech-to-Text",
+      "Snowflake Cortex",
+    ],
+  },
+  {
+    category: "Backend & Core Programming",
+    skills: [
+      "Python",
+      "Django",
+      "FastAPI",
+      "Node.js",
+      "REST APIs",
+      "OOP",
+      "Problem-Solving & Analytical Thinking",
+      "C++",
+      "C#",
+      "Java",
+      "JavaScript / TypeScript",
+    ],
+  },
+  {
+    category: "Frontend",
+    skills: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    category: "Databases & Cloud",
+    skills: ["SQL", "MongoDB", "Snowflake Cloud", "AWS (Basics)"],
+  },
+  {
+    category: "Domain & Tools",
+    skills: [
+      "Healthcare AI Applications",
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Visual Studio",
+      "Streamlit",
+      "Excel",
+      "Word",
+      "PowerPoint",
+    ],
+  },
+  {
+    category: "Libraries",
+    skills: ["pandas", "NumPy"],
+  },
 ];
 
 export default function SkillsSection() {
@@ -31,17 +72,22 @@ export default function SkillsSection() {
             <span className="text-slate-500">good ideas.</span>
           </h2>
         </div>
-        <div className="flex flex-wrap content-start gap-3 pt-2">
-          {skills.map((skill) => (
-            <span className="skill-pill" key={skill}>
-              <span className="mr-2 text-lime">✳</span>
-              {skill}
-            </span>
+        <div className="space-y-7 pt-2">
+          {skillGroups.map((group) => (
+            <div className="space-y-3" key={group.category}>
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span className="skill-pill" key={skill}>
+                    <span className="mr-2 text-lime">✳</span>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-          <p className="mt-5 w-full max-w-lg text-sm leading-7 text-slate-500">
-            Frontend development, Python, C++, C#, MySQL, MongoDB, and AI
-            development.
-          </p>
         </div>
       </div>
     </section>

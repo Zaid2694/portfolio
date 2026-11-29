@@ -16,19 +16,19 @@ export default function HomeSection() {
             AVAILABLE FOR NEW OPPORTUNITIES
           </p>
           <h1
-            className="font-display text-5xl font-semibold leading-[1.08] tracking-[-0.055em] text-white sm:text-7xl lg:text-[5.5rem]"
+            className="hero-title font-display text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
             id="hero-title"
           >
             Hi, I&apos;m Zaid.
             <br />
-            <span className="text-lime">Full-Stack AI</span>
+            <span className="text-lime">AI Prompt Engineer</span>
             <br />
-            Developer
+            &amp; Full-Stack AI Developer
           </h1>
           <p className="mt-7 max-w-lg text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
-            I&apos;m a Full-Stack AI Developer building intelligent,
-            end-to-end applications and delivering polished digital
-            experiences across a range of projects.
+            I build AI agents, RAG pipelines, and prompt-engineered workflows,
+            bringing practical AI ideas to life with Python, React, Next.js,
+            and document intelligence.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a className="button-primary" href="#projects">
@@ -47,7 +47,7 @@ export default function HomeSection() {
         <div className="hero-profile mx-auto">
           <div className="hero-profile-image">
             <Image
-              alt="Zaid Saleem, Full-Stack AI Developer"
+              alt="Zaid Saleem, Full-Stack AI Developer and AI Prompt Engineer"
               className="h-full w-full object-cover"
               height={420}
               priority

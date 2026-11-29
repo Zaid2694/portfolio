@@ -3,32 +3,52 @@ import ArrowIcon from "./arrow-icon";
 const projects = [
   {
     number: "01",
+    category: "TEAM PROJECT / AI DOCUMENT AUTOMATION",
+    title: "AI-Powered Intelligent Document Management System",
+    description:
+      "Worked in a three-person team on a cloud platform for classifying invoices, purchase orders, and bank receipts, extracting key fields, summarizing documents, and answering natural-language questions. Contributed pdfplumber text extraction and LLM workflows with Python, Streamlit, and Snowflake Cortex AI, with structured exports to reduce manual review.",
+    stack: ["Python", "Streamlit", "Snowflake Cortex AI", "pdfplumber"],
+    github: "",
+    accent: "violet",
+  },
+  {
+    number: "02",
+    category: "AI VIDEO & MEETING ASSISTANT",
+    title: "AI Video Assistant With RAG",
+    description:
+      "Built an AI assistant that transcribes and translates English and Hinglish audio or YouTube videos, summarizes meetings, extracts action items, and enables RAG-powered question answering.",
+    stack: ["Streamlit", "LangChain", "RAG", "ChromaDB", "Whisper", "Groq"],
+    github: "https://github.com/Zaid2694/AI-Video-Assistant-With-RAG-",
+    accent: "lime",
+  },
+  {
+    number: "03",
+    category: "AI AGENT",
+    title: "AI Agent Projects",
+    description:
+      "Developed LangChain and Gemini-based AI agents with web search, function calling, tool use, and book-search workflows through an interactive terminal interface.",
+    stack: ["LangChain", "Google Gemini", "Python", "Function Calling"],
+    github: "https://github.com/Zaid2694/ai-agent-projects",
+    accent: "violet",
+  },
+  {
+    number: "04",
     category: "STUDENT MANAGEMENT",
     title: "Student Management System",
     description:
-      "A student management project for organizing student information and related records.",
-    stack: ["Student Management", "Web Application"],
+      "Built a responsive student records app with a Next.js frontend and JSON Server REST API, supporting create, read, update, and delete operations.",
+    stack: ["Next.js", "JSON Server", "REST API", "CRUD"],
     github: "https://github.com/Zaid2694/Student-Management-System",
     accent: "lime",
   },
   {
-    number: "02",
-    category: "PERSONAL PORTFOLIO",
-    title: "Portfolio Website",
+    number: "05",
+    category: "BLOG APPLICATION",
+    title: "Blogger Using React",
     description:
-      "A personal portfolio showcasing my background, skills, and projects, with a responsive design and a contact form for new opportunities.",
-    stack: ["Next.js", "React", "Tailwind CSS"],
-    github: "https://github.com/Zaid2694/Portfolio",
-    accent: "violet",
-  },
-  {
-    number: "03",
-    category: "WEATHER APPLICATION",
-    title: "Weather App Using React",
-    description:
-      "A weather application built with React to explore current weather information.",
-    stack: ["React", "Weather App"],
-    github: "https://github.com/Zaid2694/WeatherAppUsingReact",
+      "Built a responsive React blog app for browsing posts, reading individual articles, and creating or deleting posts, with routing and API requests.",
+    stack: ["React", "Bootstrap 5", "React Router", "Axios"],
+    github: "https://github.com/Zaid2694/BloggerUsingReact",
     accent: "orange",
   },
 ];
@@ -48,8 +68,8 @@ export default function ProjectsSection() {
           </h2>
         </div>
         <p className="max-w-xs text-sm leading-6 text-slate-500">
-          A few examples of the interfaces and application features I enjoy
-          building.
+          AI and full-stack projects from my CV, built around practical user
+          problems.
         </p>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
@@ -95,14 +115,20 @@ export default function ProjectsSection() {
                 </li>
               ))}
             </ul>
-            <a
-              className="text-link mt-6"
-              href={project.github}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Explore project <ArrowIcon diagonal />
-            </a>
+            {project.github ? (
+              <a
+                className="text-link mt-6"
+                href={project.github}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Explore project <ArrowIcon diagonal />
+              </a>
+            ) : (
+              <span className="mt-6 inline-block text-sm font-semibold text-slate-500">
+                Team project - no public repository
+              </span>
+            )}
           </article>
         ))}
       </div>
