@@ -45,8 +45,7 @@ export default function ContactForm() {
 
     const formEndpoint =
       process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ||
-      "https://formspree.io/f/xjywderp";
-
+      "https://formspree.io/f/mljbkzra";
     setIsSubmitting(true);
     setStatusMessage("");
     setHasSubmissionError(false);

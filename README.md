@@ -22,9 +22,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Contact form
 
-The contact form sends submissions through Formspree using `https://formspree.io/f/xjywderp`. The endpoint is public and the site uses it by default, including on GitHub Pages. Confirm in [Formspree](https://formspree.io/) that this form is verified and delivers messages to `zaidsaleem375@gmail.com`.
+The contact form sends submissions to Formspree at `https://formspree.io/f/mljbkzra`. Formspree controls the recipient and delivery settings for that form; make sure the form is configured in your Formspree account to deliver messages to `zaidsaleem375@gmail.com`.
 
-To use a different form endpoint locally, copy `.env.example` to `.env.local` and update `NEXT_PUBLIC_FORMSPREE_ENDPOINT`. Do not commit `.env.local`. Formspree verifies submissions and delivers them to the destination configured in your account.
+The endpoint is public and configured by default. To use a different endpoint locally, copy `.env.example` to `.env.local` and change `NEXT_PUBLIC_FORMSPREE_ENDPOINT`. Do not commit `.env.local`.
 
 ## Deploy on GitHub Pages
 
@@ -41,7 +41,7 @@ This project is configured for a static GitHub Pages export. To use the root URL
 
 4. The workflow in `.github/workflows/deploy.yml` builds the site and publishes the `out` directory. Open `https://zaid2694.github.io/` after the Pages deployment completes.
 
-GitHub Pages does not run Next.js server routes, so the contact form uses Formspree for email delivery.
+GitHub Pages does not run Next.js server routes, so the contact form submits directly to Formspree.
 
 ## Learn More
 
